@@ -1,0 +1,90 @@
+-----------------------IMPORTS--------------------------
+
+re → regular expressions (used for cleaning book titles).
+pandas → data handling library.
+matplotlib.pyplot & seaborn → visualization libraries.
+LabelEncoder → converts categorical text (authors, publishers) into numbers.
+MinMaxScaler → scales numeric features between 0–1.
+train_test_split → splits dataset into training and testing sets.
+RandomForestClassifier → machine learning model for classification.
+classification_report → evaluates model performance (precision, recall, F1).
+PCA → dimensionality reduction technique.
+SelectKBest, chi2, f_classif → feature selection methods.
+
+--------------------LOAD DATASET-------------------------
+
+Reads books.csv into a DataFrame.
+Ensures all columns are shown when printing.
+Prints first 10 rows for inspection.
+
+--------------------PREPROCESSING-------------------------
+
+df['Age'] = pd.to_numeric(df['Age'], errors='coerce')
+Converts columns to numeric (invalid values become NaN).
+
+df['Age'].fillna(df['Age'].median(), inplace=True)
+Fills missing values with median.
+
+df.dropna(subset=['Book-Title','Book-Author'], inplace=True)
+Removes rows missing title/author.
+
+author_list = df['Book-Author'].unique().tolist()
+Collects unique authors.
+
+Encode categorical columns using LabelEncoder
+Converts publisher and author names into numeric codes.
+
+Scales features between 0–1 using MinMaxscaler
+
+------------------FEATURES & TARGET-------------------------
+
+Defines input features (X) and target (y).
+
+
+Reduces features to 2 components using PCA (dimensionality reduction technique)
+
+------------------FEATURE SELECTION-------------------------
+
+Selects top 2 features most related to target using Chi² test.
+
+------------------TRAIN/TEST SPLIT & MODEL-------------------
+
+Splits data (80% train, 20% test).
+Trains RandomForest classifier.
+
+--------------------------EVALUATION-------------------------
+
+Predicts on test set.
+Prints precision, recall, F1, support.
+Accuracy score → quick overall metric.
+Confusion matrix → breakdown of predictions.
+
+--------------------------KMEANS-------------------------
+
+creating a KMeans model that will divide your data into 4 clusters (groups)
+Example:
+       Cluster 0 → Younger users, newer books
+       Cluster 1 → Older users, older books
+       Cluster 2 → Mixed-age, mid-range preferences
+       Cluster 3 → Publisher/author loyalists
+
+plot silhouette scores alongside the elbow curve.
+
+--------------------------RECOMMENDATION-------------------------
+
+Removes text inside parentheses from titles.
+Suggest Books by Author
+Cleans titles.
+Prints suggestions.
+Genre Mapping & Similar Authors
+
+--------------------------VISUALIZATION---------------------------
+
+Bar chart → top 10 most rated books.
+Bar chart → top 10 authors by number of books.
+Histogram → distribution of ratings.
+Heatmap → correlation between numeric features.
+Heatmap → correlation between predicted and actual.
+Pie chart → top 10 most rated books.
+
+*********************************************************************
